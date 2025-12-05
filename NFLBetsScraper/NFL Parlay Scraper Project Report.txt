@@ -1,0 +1,69 @@
+NFL Parlay Scraper Project Report
+1. System Overview
+
+The NFL Parlay Scraper is a Python tool that I put together to pull trending betting info from Reddit’s r/sportsbook. Basically, it scrapes posts from the hot, new, and top sections so you can get a pretty good picture of what people are betting on for NFL games. It grabs details about team bets, player bets, spreads, over/unders, and parlays.
+
+The scraper works by combining text parsing and OCR using Tesseract to read stuff from images. So if someone posts a screenshot of their betting slip, it can pick that up too. Then it organizes all the info into an Excel sheet that’s supposed to be easy to read. Columns include stuff like Date Posted, Team, Player, Moneyline, Spread, Over/Under, Parlay Indicator, Player Bet Info, and Count of Mentions. This makes it easier to figure out which bets are hot right now and also avoids duplicate posts.
+
+The goal was to make it useful for anyone who wants to see trending bets at a glance. Parlays are kept together, and counts of mentions are included to show how many people are talking about a specific bet.
+
+2. Design Decisions
+
+I made a few key choices when building this:
+
+Reddit API (PRAW):
+Using PRAW made it way easier to get posts and metadata like the date posted and unique post IDs. It also makes sure we don’t count the same post twice.
+
+OCR with Tesseract:
+Reddit posts often have images with bets. Tesseract lets us pull that text so we’re not missing anything. You just need to make sure the path in the script matches your installation (like C:\Program Files\Tesseract-OCR\tesseract.exe).
+
+Spreadsheet Design:
+The Excel output separates team bets from player bets, and keeps parlays grouped. I tried to make columns clear so you don’t get confused about spreads versus moneyline odds versus parlay odds.
+
+Player Name Matching:
+We use a CSV of NFL players. Regex helps catch spreads, odds, and over/unders.
+
+Data Filtering:
+Any bets that are missing key info get skipped. Yeah, it means you don’t see every possible bet, but it keeps the sheet from being nonsense.
+
+3. Challenges
+
+There were a bunch of challenges along the way:
+
+Unstructured data:
+Reddit posts are all over the place. Some have screenshots, some just text, some weird abbreviations. Parsing that consistently is tricky.
+
+Player bet ambiguity:
+Often you see a player like “Jimmy Ward” listed, but there’s no detail on the bet. That’s frustrating because you can’t really tell what kind of bet it is.
+
+Parlay grouping:
+Keeping bets in the same parlay together while avoiding duplicate entries took some juggling.
+
+OCR accuracy:
+Sometimes Tesseract misreads numbers, especially in low-quality screenshots.
+
+Excel date formatting:
+Getting consistent, readable dates in Excel is harder than it should be. Some versions would show ###### if the cell width isn’t enough or if the format is off.
+
+4. Future Work
+
+There’s a lot that could make this tool better:
+
+Better player bet detection:
+Right now, if the post doesn’t explicitly say “over 3 passing TDs,” we can’t really extract it. Some NLP might help figure that out.
+
+Add more sports:
+Could expand to other sports or betting markets beyond the NFL.
+
+Excel improvements:
+Conditional formatting, colors for parlays, pivot tables—all that would make it easier to read.
+
+Real-time monitoring:
+Could set it up to run continuously or on a schedule and send alerts when a hot bet pops up.
+
+Logging and error handling:
+Better logs for OCR failures, missing player info, or Reddit API issues would make it more robust.
+
+Conclusion
+
+Overall, the NFL Parlay Scraper does what it’s supposed to: it collects Reddit betting posts, parses team and player bets, keeps parlays grouped, and outputs a usable Excel sheet. There are still some holes, especially with player bets that don’t include enough info, but it’s a solid starting point. With some future improvements, it could become really handy for anyone trying to track trending NFL bets.
